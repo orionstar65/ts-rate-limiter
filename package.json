@@ -1,0 +1,63 @@
+{
+  "name": "@pryon/rate-limiter",
+  "type": "module",
+  "version": "0.0.0",
+  "author": "cdimarebaits@pryoninc.com",
+  "license": "UNLICENSED",
+  "description": "Rate limiter implementation from mono-nodejs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    "./*.js": "./dist/*.js",
+    "./*": "./dist/*.js"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "dependencies": {
+    "tsx": "^4.19.2"
+  },
+  "devDependencies": {
+    "@pryon/rate-limiter": "file:src",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.7.5",
+    "eslint": "^8",
+    "eslint-config-prettier": "^9",
+    "google-artifactregistry-auth": "^3.2.0",
+    "prettier": "^3.3.3",
+    "shx": "^0.3.4",
+    "ts-jest": "^29.2.5",
+    "ts-node": "^10",
+    "tsc-alias": "^1.8.10",
+    "tsconfig-paths": "^4.2.0",
+    "tslint": "^5.20.1",
+    "typescript": "^5"
+  },
+  "scripts": {
+    "clean": "shx rm -rf ./dist ./.logs",
+    "prepack": "npm run build",
+    "prebuild": "npm run clean",
+    "build": "tsc --build --verbose",
+    "postbuild": "tsc-alias",
+    "format": "prettier --write src",
+    "lint": "tslint src/**/*.ts && prettier --check src",
+    "prelogin": "./docker/profile.sh",
+    "login": "npx google-artifactregistry-auth",
+    "postlogin": "gcloud auth configure-docker \"us-docker.pkg.dev\"",
+    "show:version": "npm pkg get version --workspaces=false | tr -d \\\"",
+    "show:tag": "version=$(npm run show:version) && echo \"v${version}\"",
+    "pretest": "npm run lint",
+    "test": "jest",
+    "preversion": "npm run test",
+    "postversion": "git push && git push --tags"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://bitbucket.org/pryoninc/rate-limiter.git"
+  },
+  "keywords": [
+    "typescript",
+    "package"
+  ]
+}

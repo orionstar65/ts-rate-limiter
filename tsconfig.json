@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./src",
+
+    // <!-- START moduleOptions -->
+    "declaration": true,
+    "lib": ["ES2022"],
+    "module": "ES2022",
+    "target": "ES2022",
+    "moduleResolution": "Bundler",
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    // <!-- END   moduleOptions -->
+
+    // <!-- START emitOptions -->
+    "diagnostics": true,
+    "strict": true,
+    "allowJs": true,
+    "checkJs": true,
+    "noImplicitAny": false,
+    "skipLibCheck": true,
+    // <!-- END   emitOptions -->
+
+    "paths": {
+      "@pryon/rate-limiter/*": ["./*"]
+    }
+  },
+  "include": ["./src/**/*"],
+  "exclude": [
+    "node_modules",
+    "**/*.spec.*",
+    "**/*.test.*"
+  ]
+}

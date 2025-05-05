@@ -1,0 +1,26 @@
+name: "sharepoint-file-system"
+
+services:
+  base: &base
+    build:
+      context: .
+    env_file: ".env"
+    volumes:
+      - "./docker/secrets:/var/secrets"
+
+  devbox: &devbox
+    <<: *base
+    container_name: "${COMPOSE_PROJECT_NAME}.devbox"
+    entrypoint: "/bin/sh"
+    volumes:
+      - "./docker/secrets:/var/secrets"
+      - ".:/app"
+
+  test:
+    <<: *devbox
+    container_name: "${COMPOSE_PROJECT_NAME}.devbox"
+    entrypoint: ["npm", "run"]
+    command: ["test"]
+    volumes:
+      - "./docker/secrets:/var/secrets"
+      - ".:/app"
