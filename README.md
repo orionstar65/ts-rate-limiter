@@ -1,30 +1,11 @@
-# `sharepoint-file-system`
+# `ts-rate-limiter`
 
-## SharePoint File System
+## Rate Limiter
 
-Read-only filesystem implementation for SharePoint resources.
+Rate limiter implementation from `mono-nodejs`.
 
-## Table of contents
-<!-- toc -->
-* [`sharepoint-file-system`](#-cookiecutterslug-)
-<!-- tocstop -->
-
-## Usage
+## Install
 <!-- usage -->
-```sh-session
-$ npm install -g sharepoint-file-system
-$ sharepoint-file-system COMMAND
-running command...
-$ sharepoint-file-system (--version)
-sharepoint-file-system/0.1.0 darwin-arm64 node-v22.9.0
-$ sharepoint-file-system --help [COMMAND]
-USAGE
-  $ sharepoint-file-system COMMAND
-...
+```shell
+npm install @pryon/rate-limiter
 ```
-<!-- usagestop -->
-
-## Commands
-<!-- commands -->
-
-<!-- commandsstop -->
