@@ -8,7 +8,12 @@ const config: JestConfigWithTsJest = {
   ...esmPreset,
   moduleNameMapper: {
     '^@pryon/rate-limiter/(.*).js$': '<rootDir>/src/$1',
-  }
+  },
+  testPathIgnorePatterns: [
+    "/node_modules/",
+    "/dist/",
+    // "test/.scratch",
+  ],
 };
 
 console.log(config);
