@@ -1,7 +1,7 @@
 {
   "name": "@pryon/rate-limiter",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "author": "cdimarebaits@pryoninc.com",
   "license": "UNLICENSED",
   "description": "Rate limiter implementation from mono-nodejs",
