@@ -15,48 +15,6 @@
     "dist",
     "src"
   ],
-  "dependencies": {
-    "tsx": "^4.21.0"
-  },
-  "devDependencies": {
-    "@pryon/rate-limiter": "file:src",
-    "@types/jest": "^30.0.0",
-    "@types/node": "^25.0.10",
-    "eslint": "^9",
-    "eslint-config-prettier": "^10",
-    "google-artifactregistry-auth": "^3.5.0",
-    "prettier": "^3.8.1",
-    "shx": "^0.4.0",
-    "ts-jest": "^29.4.6",
-    "ts-node": "^10",
-    "tsc-alias": "^1.8.16",
-    "tsconfig-paths": "^4.2.0",
-    "tslint": "^6.1.3",
-    "typescript": "^5"
-  },
-  "scripts": {
-    "preformat": "git diff --quiet",
-    "prelogin": "npm run activate",
-    "prepack": "npm run build",
-    "pretest": "npm run lint",
-    "preupdate": "git diff --quiet",
-    "preversion": "npm run test",
-    "activate": "./profile.sh",
-    "clean": "shx rm -rf ./dist ./.logs ./node_modules",
-    "build": "tsc --build --verbose",
-    "format": "prettier --write src",
-    "get:name": "npm pkg get name --workspaces=false | tr -d \\\"",
-    "get:semver": "npm pkg get version --workspaces=false | tr -d \\\"",
-    "get:semver:tag": "version=$(npm run version --silent) && echo \"v${version}\"",
-    "get:home": "npm pkg get homepage --workspaces=false | tr -d \\\"",
-    "lint": "tslint src/**/*.ts && prettier --check src",
-    "login": "npx google-artifactregistry-auth",
-    "test": "NODE_OPTIONS=\"--experimental-vm-modules\" jest",
-    "postclean": "npm install",
-    "postbuild": "tsc-alias",
-    "postformat": "git commit -am \"'npm run format'\"",
-    "postupdate": "git commit -am \"'npm update'\""
-  },
   "repository": {
     "type": "git",
     "url": "git+https://bitbucket.org/pryoninc/rate-limiter.git"
@@ -64,5 +22,46 @@
   "keywords": [
     "typescript",
     "package"
-  ]
+  ],
+  "dependencies": {},
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@pryon/rate-limiter": "file:src",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.0.10",
+    "eslint": "^9.39.2",
+    "google-artifactregistry-auth": "^3.5.0",
+    "prettier": "^3.8.1",
+    "shx": "^0.4.0",
+    "ts-jest": "^29.4.6",
+    "ts-node": "^10.9.2",
+    "tsc-alias": "^1.8.16",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.53.1"
+  },
+  "scripts": {
+    "preformat": "git diff --quiet",
+    "prelogin": "npm run activate",
+    "prepack": "npm run build",
+    "pretest": "npm run lint",
+    "preupdate": "git diff --quiet && npm run login",
+    "preversion": "npm run test",
+    "activate": "./profile.sh",
+    "clean": "shx rm -rf ./dist ./.logs ./node_modules",
+    "build": "tsc --build --verbose",
+    "format": "prettier --write src && eslint src --fix",
+    "get:name": "npm pkg get name --workspaces=false | tr -d \\\"",
+    "get:semver": "npm pkg get version --workspaces=false | tr -d \\\"",
+    "get:semver:tag": "version=$(npm run version --silent) && echo \"v${version}\"",
+    "get:home": "npm pkg get homepage --workspaces=false | tr -d \\\"",
+    "lint": "eslint src && prettier --check src",
+    "login": "npx google-artifactregistry-auth",
+    "test": "NODE_OPTIONS=\"--experimental-vm-modules\" jest --detectOpenHandles --runInBand",
+    "update": "ncu -u && npm install && npm audit fix",
+    "postclean": "npm run login && npm install",
+    "postbuild": "tsc-alias",
+    "postformat": "git commit -am \"'npm run format'\"",
+    "postupdate": "git commit -am \"'npm run update'\""
+  }
 }

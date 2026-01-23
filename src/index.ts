@@ -1,4 +1,4 @@
-export type RateLimiterConfig = {
+export interface RateLimiterConfig {
   quotaLimit: number;
   windowSize: number;
 };
