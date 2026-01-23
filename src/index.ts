@@ -1,7 +1,7 @@
 export interface RateLimiterConfig {
   quotaLimit: number;
   windowSize: number;
-};
+}
 
 /**
  * @class RateLimiter @implements the Sliding Window Algorithm
