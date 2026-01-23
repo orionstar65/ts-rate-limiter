@@ -16,5 +16,4 @@ const config: JestConfigWithTsJest = {
   ],
 };
 
-console.log(config);
 export default config;
