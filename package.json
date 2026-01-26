@@ -30,6 +30,7 @@
     "@types/jest": "^30.0.0",
     "@types/node": "^25.0.10",
     "eslint": "^9.39.2",
+    "eslint-config-prettier": "^10.1.8",
     "google-artifactregistry-auth": "^3.5.0",
     "prettier": "^3.8.1",
     "shx": "^0.4.0",
