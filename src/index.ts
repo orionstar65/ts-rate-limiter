@@ -51,13 +51,16 @@ export default class RateLimiter {
    * @param {number} now timestamp to compare against the window
    */
   retryAfter(now: number): number {
-    // Get the timedelta between the earlist request and now.
+    // When the window is empty there is nothing to wait for.
+    if (this.window.length === 0) return 0;
+
+    // Get the timedelta between the earliest request and now.
     const earliest = this.window[0];
     const timedelta = now - earliest;
 
     // We have to wait the remainder of the windowSize
     const remainder = this.windowSize - timedelta;
-    return remainder;
+    return Math.max(0, remainder);
   }
 
   /**
